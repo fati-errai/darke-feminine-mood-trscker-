@@ -1,0 +1,417 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Velvet Mood | Your Private Space</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@400;500;600&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 50% 0%, #321d40 0%, transparent 55%),
+    #0b090e;
+  color: #eee5ef;
+  font-family: 'DM Sans', sans-serif;
+  padding: 30px 18px;
+  overflow-x: hidden;
+}
+
+.stars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    radial-gradient(1px 1px at 10% 20%, #fff, transparent),
+    radial-gradient(1px 1px at 80% 30%, #c9a4e5, transparent),
+    radial-gradient(2px 2px at 40% 70%, #fff, transparent),
+    radial-gradient(1px 1px at 90% 85%, #fff, transparent),
+    radial-gradient(1px 1px at 20% 90%, #c9a4e5, transparent);
+  background-size: 180px 180px;
+  opacity: .5;
+}
+
+.container {
+  position: relative;
+  z-index: 1;
+  max-width: 650px;
+  margin: auto;
+}
+
+header {
+  text-align: center;
+  padding: 25px 0 35px;
+}
+
+.eyebrow {
+  color: #bd91cf;
+  letter-spacing: 5px;
+  font-size: 10px;
+  text-transform: uppercase;
+}
+
+h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(48px, 12vw, 72px);
+  font-weight: 400;
+  margin: 12px 0;
+  background: linear-gradient(120deg, #fff, #c49bdb, #fff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.subtitle {
+  color: #a89ba9;
+  font-size: 13px;
+}
+
+.date {
+  margin-top: 17px;
+  color: #bd91cf;
+  font-size: 12px;
+}
+
+.card {
+  background: rgba(29, 22, 34, .85);
+  border: 1px solid #4b3653;
+  border-radius: 20px;
+  padding: 27px 22px;
+  margin-bottom: 20px;
+  box-shadow: 0 15px 50px #0005;
+}
+
+h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 28px;
+  font-weight: 500;
+  margin-bottom: 7px;
+}
+
+.description {
+  color: #a99cab;
+  font-size: 12px;
+  margin-bottom: 22px;
+}
+
+.moods {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 11px;
+}
+
+.mood {
+  background: #211a27;
+  border: 1px solid #493750;
+  color: #eee5ef;
+  border-radius: 13px;
+  padding: 17px 5px;
+  cursor: pointer;
+  transition: .25s;
+  font-family: inherit;
+}
+
+.mood:hover {
+  border-color: #c49bdb;
+  transform: translateY(-3px);
+}
+
+.mood.selected {
+  background: #493052;
+  border: 1px solid #d5a9ec;
+  box-shadow: 0 0 18px #a76acb35;
+}
+
+.emoji {
+  display: block;
+  font-size: 27px;
+  margin-bottom: 8px;
+}
+
+.mood span:last-child {
+  font-size: 11px;
+}
+
+.save {
+  width: 100%;
+  margin-top: 22px;
+  padding: 15px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(100deg, #9564a8, #c19acb);
+  color: #160f19;
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.save:hover {
+  filter: brightness(1.15);
+  transform: translateY(-2px);
+}
+
+.message {
+  text-align: center;
+  color: #d6b9e2;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 21px;
+  margin-top: 17px;
+  min-height: 27px;
+}
+
+.history-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px 0;
+  border-bottom: 1px solid #392d40;
+  font-size: 12px;
+}
+
+.history-item:last-child {
+  border: none;
+}
+
+.history-mood {
+  color: #d9c4df;
+}
+
+.history-date {
+  color: #938497;
+  font-size: 11px;
+}
+
+.empty {
+  color: #88798b;
+  font-size: 12px;
+  text-align: center;
+  padding: 20px 0;
+}
+
+.clear {
+  background: transparent;
+  color: #b68ac5;
+  border: 1px solid #61466c;
+  padding: 9px 13px;
+  border-radius: 8px;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+footer {
+  text-align: center;
+  color: #76657c;
+  font-size: 11px;
+  padding: 20px 0;
+  letter-spacing: 2px;
+}
+
+@media(max-width: 380px) {
+  .card { padding: 22px 15px; }
+  .moods { gap: 7px; }
+  .mood { padding: 14px 3px; }
+}
+</style>
+</head>
+
+<body>
+<div class="stars"></div>
+
+<main class="container">
+
+<header>
+  <div class="eyebrow">A little space for yourself</div>
+  <h1>Velvet Mood</h1>
+  <p class="subtitle">Feel everything. Judge nothing.</p>
+  <div class="date" id="today"></div>
+</header>
+
+<section class="card">
+  <h2>How are you feeling?</h2>
+  <p class="description">
+    Take a breath. Choose what feels closest to you.
+  </p>
+
+  <div class="moods" id="moods">
+    <button class="mood" data-mood="Happy">
+      <span class="emoji">☀️</span>
+      <span>Happy</span>
+    </button>
+
+    <button class="mood" data-mood="Calm">
+      <span class="emoji">🌙</span>
+      <span>Calm</span>
+    </button>
+
+    <button class="mood" data-mood="Loved">
+      <span class="emoji">💗</span>
+      <span>Loved</span>
+    </button>
+
+    <button class="mood" data-mood="Sad">
+      <span class="emoji">🌧️</span>
+      <span>Sad</span>
+    </button>
+
+    <button class="mood" data-mood="Anxious">
+      <span class="emoji">🦋</span>
+      <span>Anxious</span>
+    </button>
+
+    <button class="mood" data-mood="Tired">
+      <span class="emoji">🥀</span>
+      <span>Tired</span>
+    </button>
+  </div>
+
+  <button class="save" id="save">Save my mood ✦</button>
+  <div class="message" id="message"></div>
+</section>
+
+<section class="card">
+  <h2>Your little diary</h2>
+  <p class="description">Every feeling deserves a place.</p>
+
+  <div id="history"></div>
+
+  <button class="clear" id="clear">Clear history</button>
+</section>
+
+<footer>
+  MADE WITH ♡ — VELVET MOOD
+</footer>
+
+</main>
+
+<script>
+const moods = {
+  Happy: "Let your happiness take up space. ✨",
+  Calm: "You deserve this peaceful moment. 🌙",
+  Loved: "You are worthy of love and kindness. ♡",
+  Sad: "It's okay to have a difficult day. 🥀",
+  Anxious: "Take things one moment at a time. 🦋",
+  Tired: "Rest is allowed. Be gentle with yourself. 🌷"
+};
+
+const emojis = {
+  Happy: "☀️",
+  Calm: "🌙",
+  Loved: "💗",
+  Sad: "🌧️",
+  Anxious: "🦋",
+  Tired: "🥀"
+};
+
+let selected = null;
+
+const today = new Date().toLocaleDateString(
+  "en-US",
+  { weekday: "long", year: "numeric",
+    month: "long", day: "numeric" }
+);
+
+document.getElementById("today").textContent = today;
+
+let history = JSON.parse(
+  localStorage.getItem("velvetHistory") || "[]"
+);
+
+document.querySelectorAll(".mood").forEach(button => {
+  button.addEventListener("click", () => {
+    selected = button.dataset.mood;
+
+    document.querySelectorAll(".mood").forEach(b => {
+      b.classList.remove("selected");
+    });
+
+    button.classList.add("selected");
+    document.getElementById("message").textContent =
+      moods[selected];
+  });
+});
+
+document.getElementById("save").addEventListener("click", () => {
+  if (!selected) {
+    document.getElementById("message").textContent =
+      "Choose your mood first ♡";
+    return;
+  }
+
+  const dateKey = new Date().toLocaleDateString("en-CA");
+
+  const existing = history.findIndex(
+    item => item.dateKey === dateKey
+  );
+
+  const entry = {
+    mood: selected,
+    date: today,
+    dateKey: dateKey,
+    emoji: emojis[selected]
+  };
+
+  if (existing >= 0) {
+    history[existing] = entry;
+  } else {
+    history.unshift(entry);
+  }
+
+  localStorage.setItem(
+    "velvetHistory",
+    JSON.stringify(history)
+  );
+
+  renderHistory();
+
+  document.getElementById("message").textContent =
+    "Your feelings are safe here. ♡";
+});
+
+function renderHistory() {
+  const area = document.getElementById("history");
+
+  if (history.length === 0) {
+    area.innerHTML =
+      '<p class="empty">Your diary is waiting for its first entry...</p>';
+    return;
+  }
+
+  area.innerHTML = history.map(item => `
+    <div class="history-item">
+      <span class="history-mood">
+        ${item.emoji} ${item.mood}
+      </span>
+      <span class="history-date">${item.date}</span>
+    </div>
+  `).join("");
+}
+
+document.getElementById("clear").addEventListener("click", () => {
+  if (!confirm("Are you sure you want to clear your diary?")) {
+    return;
+  }
+
+  history = [];
+  localStorage.removeItem("velvetHistory");
+  renderHistory();
+  document.getElementById("message").textContent =
+    "A fresh start. ♡";
+});
+
+renderHistory();
+</script>
+
+</body>
+</html>
